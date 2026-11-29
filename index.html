@@ -592,7 +592,7 @@
     var vLoadMsg = document.getElementById('vLoadMsg');
     var vBack = document.getElementById('vBack');
     var dlBtn = document.getElementById('vDl');
-    var blobUrl = null, lastFocus = null, reqId = 0, lastText = null;
+    var lastFocus = null, reqId = 0, lastText = null, pending = false;
 
     function fmtSize(n) {
       return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -636,18 +636,20 @@
       vLoad.hidden = false;
       var hint = path.indexOf('%E8%AF%BE%E4%BB%B6') >= 0 ? '手机建议横屏观看' : '';
       vLoad.innerHTML = '<div class="spin"></div><p>正在载入' + (size ? ' ' + size : '') + '…' + (hint ? '<br>' + hint : '') + '</p>';
-      frame.src = 'about:blank';
-      if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+      frame.srcdoc = ''; pending = false;
       if (!history.state || !history.state.v) history.pushState({ v: 1 }, '', '#view');
       vBack.focus();
       try {
         var text = await fetchText(path);
         if (my !== reqId) return;
         lastText = text;
-        blobUrl = URL.createObjectURL(new Blob([text], { type: 'text/html' }));
-        frame.src = blobUrl;
+        pending = true;
+        frame.srcdoc = text;
         dlBtn.hidden = false;
         vMeta.textContent = fmtSize(text.length) + ' · 已载入';
+        setTimeout(function () {
+          if (my === reqId && pending) { pending = false; vLoad.hidden = true; }
+        }, 1200);
       } catch (e) {
         if (my === reqId) { vMeta.textContent = '载入失败'; showError(); }
       }
@@ -658,9 +660,8 @@
       reqId++;
       overlay.hidden = true;
       document.body.classList.remove('v-open');
-      frame.src = 'about:blank';
+      frame.srcdoc = ''; pending = false;
       dlBtn.hidden = true; lastText = null;
-      if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
     }
 
@@ -673,10 +674,7 @@
     }
 
     frame.addEventListener('load', function () {
-      if (blobUrl && frame.src === blobUrl) {
-        vLoad.hidden = true;
-        vMeta.textContent = vMeta.textContent.replace('正在载入', '');
-      }
+      if (pending) { pending = false; vLoad.hidden = true; }
     });
 
     vBack.addEventListener('click', closeViewer);
