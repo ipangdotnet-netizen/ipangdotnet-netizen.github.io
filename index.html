@@ -550,7 +550,7 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> 数学实验室 · 单文件 HTML</span>
-      <span>托管于 GitHub Pages · 图片为课件实机截图</span>
+      <span>托管于 GitHub Pages · 图片为课件实机截图 · build 1129c</span>
     </div>
   </div>
 </footer>
@@ -574,6 +574,14 @@
 
 <script>
   (function () {
+    var BUILD = '1129c';
+    try {
+      if (/^https?:$/.test(location.protocol) && !/[?&]v=/.test(location.search) && !sessionStorage.getItem('vcb')) {
+        sessionStorage.setItem('vcb', '1');
+        location.replace(location.pathname + '?v=' + BUILD + location.hash);
+        return;
+      }
+    } catch (e) {}
     var t = document.querySelector('.to-top');
     var on = function () { t.classList.toggle('show', window.scrollY > 600); };
     window.addEventListener('scroll', on, { passive: true });
@@ -598,11 +606,36 @@
       return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
     }
 
+    function frameHasContent() {
+      try {
+        var d = frame.contentDocument;
+        return !!(d && d.body && (d.body.children.length > 0 || d.body.textContent.trim().length > 8));
+      } catch (e) { return true; }
+    }
+    function docWrite(html) {
+      try { var d = frame.contentDocument; d.open(); d.write(html); d.close(); } catch (e) {}
+    }
+    function verifyFrame(id, stage) {
+      if (id !== reqId) return;
+      if (frameHasContent()) { vLoad.hidden = true; return; }
+      if (stage === 0 && lastText) {
+        docWrite(lastText);
+        setTimeout(function () { verifyFrame(id, 1); }, 1400);
+        return;
+      }
+      vLoad.hidden = false;
+      vLoad.innerHTML = '<div class="v-err"><b>这个浏览器没能显示预览</b><br>可以下载后用 Safari 或 Chrome 打开。</div>';
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'v-back'; b.textContent = '↓ 下载这个文件';
+      b.addEventListener('click', function () { dlBtn.click(); });
+      vLoad.appendChild(b);
+    }
+
     async function fetchText(path) {
       var bases = [CDN, RAW], err;
       for (var i = 0; i < bases.length; i++) {
         var ctl = new AbortController();
-        var timer = setTimeout(function () { ctl.abort(); }, 20000);
+        var timer = setTimeout(function () { ctl.abort(); }, 9000);
         try {
           var r = await fetch(bases[i] + path, { signal: ctl.signal, mode: 'cors' });
           clearTimeout(timer);
@@ -647,9 +680,8 @@
         frame.srcdoc = text;
         dlBtn.hidden = false;
         vMeta.textContent = fmtSize(text.length) + ' · 已载入';
-        setTimeout(function () {
-          if (my === reqId && pending) { pending = false; vLoad.hidden = true; }
-        }, 1200);
+        var firstWait = text.length > 800000 ? 2600 : 1100;
+        setTimeout(function () { verifyFrame(my, 0); }, firstWait);
       } catch (e) {
         if (my === reqId) { vMeta.textContent = '载入失败'; showError(); }
       }
