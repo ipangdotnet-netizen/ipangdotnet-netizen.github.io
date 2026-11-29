@@ -550,7 +550,7 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> 数学实验室 · 单文件 HTML</span>
-      <span>托管于 GitHub Pages · 图片为课件实机截图 · build 1129c</span>
+      <span>托管于 GitHub Pages · 图片为课件实机截图 · build 1129d</span>
     </div>
   </div>
 </footer>
@@ -574,7 +574,7 @@
 
 <script>
   (function () {
-    var BUILD = '1129c';
+    var BUILD = '1129d';
     try {
       if (/^https?:$/.test(location.protocol) && !/[?&]v=/.test(location.search) && !sessionStorage.getItem('vcb')) {
         sessionStorage.setItem('vcb', '1');
@@ -600,7 +600,7 @@
     var vLoadMsg = document.getElementById('vLoadMsg');
     var vBack = document.getElementById('vBack');
     var dlBtn = document.getElementById('vDl');
-    var lastFocus = null, reqId = 0, lastText = null, pending = false;
+    var lastFocus = null, reqId = 0, lastText = null, pending = false, blobUrl = null;
 
     function fmtSize(n) {
       return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
@@ -615,12 +615,30 @@
     function docWrite(html) {
       try { var d = frame.contentDocument; d.open(); d.write(html); d.close(); } catch (e) {}
     }
+    function resetFrame() {
+      try { frame.removeAttribute('srcdoc'); frame.src = 'about:blank'; } catch (e) {}
+      if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} blobUrl = null; }
+    }
+    function injectBlob(text) {
+      resetFrame();
+      blobUrl = URL.createObjectURL(new Blob([text], { type: 'text/html;charset=utf-8' }));
+      frame.src = blobUrl;
+    }
+    function injectSrcdoc(text) {
+      try { frame.removeAttribute('src'); } catch (e) {}
+      frame.srcdoc = text;
+    }
     function verifyFrame(id, stage) {
       if (id !== reqId) return;
       if (frameHasContent()) { vLoad.hidden = true; return; }
       if (stage === 0 && lastText) {
+        injectSrcdoc(lastText);
+        setTimeout(function () { verifyFrame(id, 1); }, 1500);
+        return;
+      }
+      if (stage === 1 && lastText) {
         docWrite(lastText);
-        setTimeout(function () { verifyFrame(id, 1); }, 1400);
+        setTimeout(function () { verifyFrame(id, 2); }, 1500);
         return;
       }
       vLoad.hidden = false;
@@ -669,7 +687,7 @@
       vLoad.hidden = false;
       var hint = path.indexOf('%E8%AF%BE%E4%BB%B6') >= 0 ? '手机建议横屏观看' : '';
       vLoad.innerHTML = '<div class="spin"></div><p>正在载入' + (size ? ' ' + size : '') + '…' + (hint ? '<br>' + hint : '') + '</p>';
-      frame.srcdoc = ''; pending = false;
+      resetFrame(); pending = false;
       if (!history.state || !history.state.v) history.pushState({ v: 1 }, '', '#view');
       vBack.focus();
       try {
@@ -677,7 +695,7 @@
         if (my !== reqId) return;
         lastText = text;
         pending = true;
-        frame.srcdoc = text;
+        injectBlob(text);
         dlBtn.hidden = false;
         vMeta.textContent = fmtSize(text.length) + ' · 已载入';
         var firstWait = text.length > 800000 ? 2600 : 1100;
@@ -692,7 +710,7 @@
       reqId++;
       overlay.hidden = true;
       document.body.classList.remove('v-open');
-      frame.srcdoc = ''; pending = false;
+      resetFrame(); pending = false;
       dlBtn.hidden = true; lastText = null;
       if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
     }
