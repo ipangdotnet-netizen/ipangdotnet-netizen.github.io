@@ -105,12 +105,14 @@
   .sec-count b{display:block; font-family:var(--round); font-size:26px; letter-spacing:0; color:var(--ink); line-height:1;}
 
   /* ---------- cards ---------- */
-  .grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px;}
-  .toys-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px;}
-  .toys-grid > .card{grid-column:span 2;}
-  @media (min-width:661px){ #toys .toys-grid > .card:last-child:nth-child(2n+1){grid-column:2 / span 2;} }
-  /* 课件数量为 3n+1 时，最后一张居中收尾 */
-  @media (min-width:1001px){ #decks .grid > .card:last-child:nth-child(3n+1){grid-column:2;} }
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .toys-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  @media(min-width:1001px){
+    #decks .body{padding:12px}
+    #decks h3{font-size:17px}
+    #decks .chip{padding:4px 7px;font-size:11.5px;gap:3px;justify-content:center}
+    #decks .chips{gap:5px}
+  }
   .card{display:flex; flex-direction:column; background:var(--card); border:2px solid var(--ink); border-radius:18px;
     overflow:hidden; box-shadow:var(--shadow); transition:transform .22s, box-shadow .22s; scroll-margin-top:90px;}
   .card:hover{transform:translate(-2px,-3px); box-shadow:9px 11px 0 rgba(47,39,71,.11);}
@@ -195,7 +197,7 @@
 
   @media (max-width:1000px){
     .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px;}
-    .toys-grid{grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px;}
+
   }
   @media (max-width:900px){
     .hero{grid-template-columns:1fr; padding-top:30px;}
@@ -204,7 +206,7 @@
   @media (max-width:660px){
     .wrap{width:calc(100% - 34px);}
     .grid,.toys-grid{grid-template-columns:1fr; gap:16px;}
-    .toys-grid > .card{grid-column:auto;}
+
     h1{font-size:clamp(34px,9vw,46px);}
     .sec-head{flex-direction:column; align-items:flex-start; gap:6px;}
     .sec-count{text-align:left; display:flex; align-items:baseline; gap:6px;}
@@ -649,7 +651,7 @@
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr">2026</span> 数学实验室 · HTML / PDF</span>
-      <span>托管于 GitHub Pages · 图片为实机截图 · build 1214c</span>
+      <span>托管于 GitHub Pages · 图片为实机截图 · build 1214d</span>
     </div>
   </div>
 </footer>
@@ -673,7 +675,7 @@
 
 <script>
   (function () {
-    var BUILD = '1214c';
+    var BUILD = '1214d';
     try {
       if (/^https?:$/.test(location.protocol) && !/[?&]v=/.test(location.search) && !sessionStorage.getItem('vcb')) {
         sessionStorage.setItem('vcb', '1');
