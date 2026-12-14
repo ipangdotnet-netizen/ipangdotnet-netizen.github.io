@@ -148,8 +148,8 @@ details p{font-size:14px;max-width:66em;margin:10px 25px 0 0}
 details a{color:var(--blue);text-decoration:underline}
 footer{border-top:1px solid var(--line);padding:27px 0;background:white}
 footer .wrap{justify-content:space-between;color:var(--muted);font-size:13px}
-footer a{gap:7px}
-footer .icon{width:15px}
+@media(max-width:1120px){footer .wrap{padding-right:48px}}
+@media(max-width:540px){footer .wrap{flex-direction:column;align-items:flex-start;gap:4px}}
 .to-top{display:grid;place-items:center;position:fixed;bottom:22px;right:15px;border:1px solid var(--line);background:white;box-shadow:0 4px 20px #17254312}
 #toast{position:fixed;left:50%;bottom:max(25px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#142447;color:white;z-index:40;padding:12px 18px;gap:14px;box-shadow:0 4px 22px #1d315429;border-radius:14px;font-size:14px;width:max-content;max-width:94%}
 #toast a{gap:5px;white-space:nowrap;color:#a7d1ff}
@@ -279,7 +279,7 @@ body:has(dialog[open]){overflow:hidden}
 <section class="hero"><div class="wrap hero-inner">
  <div class="intro">
   <h1>数学，<span>玩起来<svg viewBox="0 0 250 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 17 Q98 -2 245 10 Q251 12 245 17 Q117 10 8 22Z" fill="#ffca34"/></svg></span>！</h1>
-  <p>在线体验数学实验，下载互动课件和教研讲义。</p>
+  <p>石门中学伍岭教练带你体验数学实验。</p>
   <form role="search" id="lookup"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="query" aria-label="搜索全部资源" placeholder="搜索玩具、课件和教研资料" autocomplete="off" maxlength="80" type="search"><button id="clear" aria-label="清空搜索" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><button type="submit">搜索</button></form>
   <div class="quick">试试搜 <button>抢 24 点</button><button>七巧板</button><button>圆锥曲线</button></div>
  </div>
@@ -414,7 +414,7 @@ body:has(dialog[open]){overflow:hidden}
 <details><summary>预览或下载失败怎么办？</summary><p>资源存放在 GitHub，首次加载需要联网。可以重试，也可以直接访问 <a href="https://github.com/ipangdotnet-netizen/longlive/tree/main/toys" target="_blank" rel="noopener">玩具与课件目录</a> 或 <a href="https://github.com/ipangdotnet-netizen/longlive/tree/main/dsbot%20%E6%95%99%E7%A0%94%E7%BB%84" target="_blank" rel="noopener">教研资料目录</a>。</p></details>
 </section>
 </main>
-<footer><div class="wrap"><span>© <span id="yr">2026</span> 数学实验室</span><a href="https://github.com/ipangdotnet-netizen/longlive" target="_blank" rel="noopener">GitHub 资源库 <svg class="icon" aria-hidden="true"><use href="#i-open"/></svg></a></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> 数学实验室</span><span>广东省佛山市南海区石门中学伍岭教练</span></div></footer>
 <a class="to-top" href="#top" aria-label="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 </div>
 <dialog class="viewer" id="viewer" aria-labelledby="vTitle">
