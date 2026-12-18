@@ -2152,8 +2152,36 @@ p code, li code, td code, figcaption code, .footnotes code, .def-card code, .hig
   .section.section-footnote { padding-bottom: 0 !important; }
 }
 </style>
+
+<style>
+.lab-nav{box-sizing:border-box;width:min(1100px,90%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:76px;font:550 14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;color:#153f52}
+.lab-nav a{display:inline-block;color:inherit;text-decoration:none;padding:10px 0;white-space:nowrap}
+.lab-nav a:hover,.lab-nav a:focus-visible{color:#98421f;text-decoration:underline;text-underline-offset:.25em}
+.lab-nav .sep{color:#9baea4;margin:0 .8em}
+@media(max-width:790px){
+  .lab-nav{min-height:56px;border-bottom:1px solid #d1dadb;font-size:13px}
+  .lab-nav .sep{margin:0 .4em}
+}
+@media print{.lab-nav{display:none}}
+@media screen{
+  .lab-nav{padding-left:max(0px,84px - 5vw)}
+  #toc-toggle{top:20px;left:min(5vw,32px)}
+  .doc-chrome.doc-line{padding-top:12px!important}
+  :root[data-scheme="dark"] .lab-nav{color:var(--fg);border-color:var(--border)}
+  :root[data-scheme="dark"] .lab-nav a:is(:hover,:focus-visible){color:var(--accent)}
+}
+@media screen and (max-width:790px){
+  #toc-toggle{top:10px;left:min(5vw,18px)}
+  .lab-nav{padding-left:max(0px,68px - 5vw)}
+  .doc-chrome.doc-line{padding-top:22px!important}
+}
+</style>
 </head>
 <body>
+<nav class="lab-nav" aria-label="网站导航">
+  <div><a href="../../">数学实验室</a><span class="sep" aria-hidden="true">/</span><a href="../../#puzzle-games">益智游戏</a></div>
+  <a href="背单词射击游戏.html" download aria-label="下载游戏《词星防线》">下载游戏 ↓</a>
+</nav>
 
 <div class="toc-scrim" id="toc-scrim"></div>
 <nav class="toc" id="toc">

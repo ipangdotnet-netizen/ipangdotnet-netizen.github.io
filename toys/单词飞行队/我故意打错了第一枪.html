@@ -154,8 +154,25 @@ li:before{display:block;content:"0" counter(term);font:500 12px/1.5 var(--mono);
   .credits{font-size:12.7px;line-height:1.68;margin-top:24px}
 }
 </style>
+
+<style>
+.lab-nav{box-sizing:border-box;width:min(1100px,90%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:76px;font:550 14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;color:#153f52}
+.lab-nav a{display:inline-block;color:inherit;text-decoration:none;padding:10px 0;white-space:nowrap}
+.lab-nav a:hover,.lab-nav a:focus-visible{color:#98421f;text-decoration:underline;text-underline-offset:.25em}
+.lab-nav .sep{color:#9baea4;margin:0 .8em}
+@media(max-width:790px){
+  .lab-nav{min-height:56px;border-bottom:1px solid #d1dadb;font-size:13px}
+  .lab-nav .sep{margin:0 .4em}
+}
+@media print{.lab-nav{display:none}}
+@media screen and (min-width:791px){.sheet.opening{padding-top:24px}}
+</style>
 </head>
 <body>
+<nav class="lab-nav" aria-label="网站导航">
+  <div><a href="../../">数学实验室</a><span class="sep" aria-hidden="true">/</span><a href="../../#puzzle-games">益智游戏</a></div>
+  <a href="单词飞行队.html" download aria-label="下载游戏《单词飞行队》">下载游戏 ↓</a>
+</nav>
 <div id="progress" aria-hidden="true"></div>
 <main>
 <article>
