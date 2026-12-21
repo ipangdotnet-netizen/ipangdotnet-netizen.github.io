@@ -512,8 +512,8 @@ body:has(#exchangeDownload[open]){overflow:hidden}
      <h3><button type="button" aria-haspopup="dialog" aria-controls="exchangeDownload" data-choose>石门四时 · 阿早看球</button></h3>
      <p>大家都说我爱岗敬业，连觉都睡在办公室。哪知道，我是被一只噪鹃吵得搬了家。这回，它也搬进了我的电脑桌面，和三花在窗前打了个照面。</p>
      <a class="note-link" href="交流/石门四时/阿早/">读手记《把我吵得搬了家的那只鸟》 · 看短片 →</a>
-     <div class="editions"><a class="edition" href="交流/石门四时/石门四时-Windows-x64.zip?v=2.0" download="石门四时-Windows-x64.zip" aria-label="下载石门四时 Windows 版，ZIP 19.4 MB">
- <svg class="icon device" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 4.5 10.5 3.3V11H2zM12 3.1 22 1.7V11H12zM2 12.5h8.5v8L2 19.3zM12 12.5h10v9.8l-10-1.5z"/></svg><span><b>Windows 下载</b><small>x64 · 19.4 MB</small></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a><a class="edition" href="交流/石门四时/石门四时-Mac.zip?v=2.0" download="石门四时-Mac.zip" aria-label="下载石门四时 Mac 版，ZIP 20.0 MB">
+     <div class="editions"><a class="edition" href="交流/石门四时/石门四时-Windows-x64.zip?v=2.0.1" download="石门四时-Windows-x64.zip" aria-label="下载石门四时 Windows 版，ZIP 19.4 MB">
+ <svg class="icon device" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 4.5 10.5 3.3V11H2zM12 3.1 22 1.7V11H12zM2 12.5h8.5v8L2 19.3zM12 12.5h10v9.8l-10-1.5z"/></svg><span><b>Windows 下载</b><small>x64 · 19.4 MB</small></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a><a class="edition" href="交流/石门四时/石门四时-Mac.zip?v=2.0.1" download="石门四时-Mac.zip" aria-label="下载石门四时 Mac 版，ZIP 20.0 MB">
  <svg class="icon device" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M2 19h20m-11-6h2"/></svg><span><b>Mac 下载</b><small>macOS 13+ · 20.0 MB</small></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></div>
     </div>
   </article>
@@ -527,8 +527,8 @@ body:has(#exchangeDownload[open]){overflow:hidden}
      <h3><button type="button" aria-haspopup="dialog" aria-controls="exchangeDownload" data-choose>石门四时 · 三花追蝶</button></h3>
      <p>从长沙来佛山教书一年多了。我把石门的四季画进了电脑桌面，添了一只三花猫。它从窗台跳下来追蝴蝶，到了校门口，我又嫌它走得太快。</p>
      <a class="note-link" href="交流/石门四时/">读手记《小猫，慢点走》 · 看短片 →</a>
-     <div class="editions"><a class="edition" href="交流/石门四时/石门四时-Windows-x64.zip?v=2.0" download="石门四时-Windows-x64.zip" aria-label="下载石门四时 Windows 版，ZIP 19.4 MB">
- <svg class="icon device" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 4.5 10.5 3.3V11H2zM12 3.1 22 1.7V11H12zM2 12.5h8.5v8L2 19.3zM12 12.5h10v9.8l-10-1.5z"/></svg><span><b>Windows 下载</b><small>x64 · 19.4 MB</small></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a><a class="edition" href="交流/石门四时/石门四时-Mac.zip?v=2.0" download="石门四时-Mac.zip" aria-label="下载石门四时 Mac 版，ZIP 20.0 MB">
+     <div class="editions"><a class="edition" href="交流/石门四时/石门四时-Windows-x64.zip?v=2.0.1" download="石门四时-Windows-x64.zip" aria-label="下载石门四时 Windows 版，ZIP 19.4 MB">
+ <svg class="icon device" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 4.5 10.5 3.3V11H2zM12 3.1 22 1.7V11H12zM2 12.5h8.5v8L2 19.3zM12 12.5h10v9.8l-10-1.5z"/></svg><span><b>Windows 下载</b><small>x64 · 19.4 MB</small></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a><a class="edition" href="交流/石门四时/石门四时-Mac.zip?v=2.0.1" download="石门四时-Mac.zip" aria-label="下载石门四时 Mac 版，ZIP 20.0 MB">
  <svg class="icon device" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M2 19h20m-11-6h2"/></svg><span><b>Mac 下载</b><small>macOS 13+ · 20.0 MB</small></span><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a></div>
     </div>
   </article>
@@ -651,7 +651,7 @@ function chooseDownload(exchangeCard,trigger){
  if(!exchangeDialog.showModal){$('a',editions).focus();return}
  downloadTrigger=trigger;
  $('#downloadTitle').textContent=exchangeCard.dataset.title;
- $('#downloadNote').textContent=['shimen','shimen-azao'].includes(exchangeCard.dataset.id)?'「三花追蝶」和「阿早看球」共用一个下载包，只需下载一次。解压后运行《石门四时》，在菜单栏或通知区域选择「三花追蝶」「阿早看球」或「看它们相遇」。Mac 版未经公证，Windows 版未签名，尚未在实机上测试。':'选择电脑系统，下载 ZIP 压缩包。解压后双击应用即可离线使用。';
+ $('#downloadNote').textContent=['shimen','shimen-azao'].includes(exchangeCard.dataset.id)?'《石门四时》2.0.1 已更新三花迈步和阿早转头的动作。「三花追蝶」和「阿早看球」共用一个下载包，只需下载一次。解压后运行《石门四时》，在菜单栏或通知区域选择「三花追蝶」「阿早看球」或「看它们相遇」。Mac 版未经公证，Windows 版未签名，尚未在实机上测试。':'选择电脑系统，下载 ZIP 压缩包。解压后双击应用即可离线使用。';
  $('#systemChoices').replaceChildren(editions.cloneNode(true));
  exchangeDialog.showModal();
  $('a',exchangeDialog).focus({preventScroll:true});
