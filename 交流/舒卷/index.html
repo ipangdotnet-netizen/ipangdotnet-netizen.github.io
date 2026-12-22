@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>为了安安静静地读书，我给自己做了一款阅读器 · 《舒卷》制作手记</title>
+<meta name="description" content="我实在不想关心别人读了什么，我也不希望别人关心我的阅读。于是，我给自己做了一款阅读器，取名叫「舒卷」。">
+<meta name="author" content="伍岭">
+<link rel="canonical" href="https://ipangdotnet-netizen.github.io/交流/舒卷/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为了安安静静地读书，我给自己做了一款阅读器">
+<meta property="og:description" content="我实在不想关心别人读了什么，我也不希望别人关心我的阅读。于是，我给自己做了一款阅读器，取名叫「舒卷」。">
+<meta property="og:url" content="https://ipangdotnet-netizen.github.io/交流/舒卷/">
+<meta property="og:image" content="https://ipangdotnet-netizen.github.io/交流/舒卷/afternoon.jpg">
+<meta property="og:image:width" content="1536"><meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="午后，平头夹着几缕白发的读者靠在藤椅上读书，手机扣在茶杯旁。">
+<meta name="theme-color" content="#fbfaf5">
+<style>
+:root{--paper:#fbfaf5;--ink:#263a33;--green:#185946;--muted:#576c63;--rust:#984d2b;--line:#d6e0d7;--song:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body,h1,h2,p,figure{margin:0}
+body{font:16px/1.8 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto;border-radius:5px}
+a{color:var(--green);text-decoration:none;text-underline-offset:.28em}
+a:hover{color:var(--rust);text-decoration:underline}
+a:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+nav,footer{width:min(1120px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1em;font-size:14px;font-weight:550;min-height:74px}
+nav{border-bottom:1px solid var(--line)}
+nav span{margin:0 .8em;color:#92a69b}
+nav a,footer a{display:inline-block;padding:10px 0}
+header{width:min(1120px,90%);margin:clamp(30px,4.2vw,60px) auto clamp(44px,6vw,80px);display:grid;grid-template-columns:45% 55%;align-items:center}
+.eyebrow{color:var(--rust);letter-spacing:.12em;font-weight:550;font-size:14px;text-indent:-.6em}
+h1,h2,.accent,.ending{font-family:var(--song);color:var(--green)}
+h1{font-size:clamp(24px,3.45vw,43px);line-height:1.48;letter-spacing:.018em;margin:14px 0 20px;font-weight:700}
+.by{color:var(--muted);font-size:14px;letter-spacing:.08em}
+.text,.wrap{width:min(680px,88%);margin:auto}
+.text{font-size:clamp(17px,1.8vw,19px);line-height:2;letter-spacing:.026em;margin-bottom:clamp(48px,6vw,84px)}
+.text p{margin-bottom:1.16em;overflow-wrap:break-word}
+h2{font-size:clamp(24px,2.65vw,31px);line-height:1.55;font-weight:700;text-wrap:balance}
+.text h2{margin:2.4em 0 .93em}
+.text h2:before{content:"";display:block;width:1.65em;height:2px;background:#c4824f;margin-bottom:.65em}
+.accent,.ending{font-weight:600;font-size:clamp(20px,2.15vw,24px);line-height:1.85}
+.ending{margin:1.6em 0 0;text-wrap:balance}
+ul{padding-left:1.4em;margin:1.1em 0 1.4em}
+li{margin:.52em 0;padding-left:.1em}
+li::marker{color:var(--rust)}
+figure{width:min(820px,94vw);margin:2.15em 0 2.3em 50%;transform:translateX(-50%)}
+#download{background:#e8f0e8;padding:clamp(30px,4vw,54px) 0}
+.name{display:flex;align-items:center;gap:7px;margin:0 0 12px -8px}
+#download p{line-height:1.9}
+.apk{display:grid;grid-template-columns:1fr auto;align-items:center;margin:22px 0 26px;padding:13px 22px;width:min(100%,345px);background:var(--green);color:white;border-radius:9px}
+.apk:hover{background:#11483b;color:white;text-decoration:none}
+.apk strong{font-size:18px;letter-spacing:.03em}
+.apk small{font-size:13px;color:#e1f2ec}
+.apk svg{grid-column:2;grid-row:1 / 3;width:25px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.guide{font-size:15px;color:#344d43}
+.guide p+p{margin-top:12px}
+.guide strong{color:var(--green)}
+footer{font-size:13px;color:var(--muted);min-height:82px}
+@media(max-width:790px){
+ nav,footer{min-height:56px;font-size:13px}
+ nav span{margin:0 .5em}
+ header{display:block;width:100%;text-align:center;margin:32px auto}
+ .head{margin:0 5% 24px}
+ .eyebrow,.by{font-size:13px;text-indent:0}
+ h1{font-size:clamp(22px,8vw,40px);margin:8px 0 12px}
+ header img{width:min(100%,680px);margin:auto;border-radius:0}
+ .text{line-height:1.98;letter-spacing:.018em}
+ .text h2{font-size:clamp(18px,5.8vw,26px);letter-spacing:0;margin-top:2em}
+ figure{margin-top:1.6em;margin-bottom:1.65em}
+ #download p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="网站导航">
+<div><a href="../../">数学实验室</a><span aria-hidden="true">/</span><a href="../../#exchange">交流</a></div>
+<a href="#download">下载安卓版 ↓</a>
+</nav>
+<main>
+<article>
+<header>
+<div class="head">
+<p class="eyebrow">《舒卷》制作手记</p>
+<h1>为了安安静静地读书，<br>我给自己做了一款阅读器</h1>
+<p class="by">南海石门中学　伍岭</p>
+</div>
+<img src="afternoon.jpg" width="1536" height="1024" fetchpriority="high" alt="午后，平头夹着几缕白发的读者靠在藤椅上读书，手机扣在茶杯旁。">
+</header>
+<div class="text">
+<p>我一直觉得，读书是件很私人的活儿。</p>
+<p>可现在手机上的阅读软件，似乎越来越热衷于社交了。</p>
+<p>打开一本书，有人告诉我，哪些朋友也在读这本书。翻到某一页，有人告诉我，这句话已经有几千个人画过线。读完一章，还有许多人在下面发表感想。</p>
+<p>每隔一段时间，软件还会很热心地告诉我，这个星期读了多少分钟，超过了多少好友，在朋友圈里排第几名。</p>
+<p>说实话，这些事情，我一点兴趣也没有。</p>
+<p class="accent">我实在不想关心别人读了什么，我也不希望别人关心我的阅读。</p>
+<p>我今天读了什么书，读了几页，在哪句话下面画了线，读到什么地方心有所感，随手写了几句话，这些都是我自己的事情。</p>
+<p>甚至有些书，我连自己正在读它这件事，都不愿意让别人知道。</p>
+<p>这与书的内容无关。</p>
+<p>人总该有一点属于自己的空间吧。</p>
+<h2>一本书，两个人就够了</h2>
+<p>我喜欢读纸质书的一个原因，是它很安静。</p>
+<p>翻开一本书，眼前只有作者留下的文字。作者可能生活在几百年前，也可能与我相隔万里。借着这些文字，我们有了一场跨越时间和空间的交谈。</p>
+<figure><img src="boat.jpg" width="1536" height="1024" loading="lazy" alt="读者和古代作者坐在摊开的书页两边，一叶小舟从两人之间经过。"></figure>
+<p>有时我赞同他的看法，有时觉得他说得简直是胡说八道。有时读到一半，忽然想起许多年前的一件往事，便放下书，独自出一会儿神。</p>
+<p>这样的时刻，我很享受。</p>
+<p>尤其不希望有人突然凑过来，告诉我，有三千多人也喜欢刚才那句话。</p>
+<p>有时候，一句话明明读过去了，没觉得有什么特别。看见下面密密麻麻的画线，反倒忍不住回头再读一遍。</p>
+<p>这么多人都觉得好，我是不是漏掉了什么？</p>
+<p>你看，连自己读书时的感受，也难免受到旁人的影响。</p>
+<p>我还是愿意先有一点自己的感受。</p>
+<p>至于以后要不要与人交流，那是以后的事情。</p>
+<h2>年纪大了，读书也有了些麻烦</h2>
+<p>年轻时读书，似乎很少考虑字号的问题。</p>
+<p>如今却不行了。</p>
+<p>手头积攒了不少 PDF 文件，有些是书，有些是文章，还有些是自己整理的资料。在电脑上看着挺舒服，到了手机上，一张 A4 纸缩成巴掌大的一块，字小得实在让人难受。</p>
+<figure><img src="phone.jpg" width="1536" height="1024" loading="lazy" alt="他眯起一只眼，举着放大镜看手机上的小字。"></figure>
+<p>放大了，便要左右拖动。读完一行，再拖回去找下一行。有时候拖来拖去，连刚才读到哪里都忘了。</p>
+<p>买了墨水屏阅读器，情况有所改善，但 PDF 的固定版面依然是个麻烦。</p>
+<p>我一直在想，能不能让这些文字按照我的屏幕大小重新排列？</p>
+<p>字大一点，行距宽一点，左右留一点空白。喜欢宋体就用宋体，喜欢黑体就用黑体。眼睛累了，还可以再把字调大一点。</p>
+<p>遇到喜欢的句子，画下来，写几句自己的感想。日后想翻看，随时可以找到。</p>
+<p>要求其实不多。</p>
+<p>可找来找去，总觉得差那么一点意思。</p>
+<p>于是，索性自己做一个吧。</p>
+<h2>我给它取名叫「舒卷」</h2>
+<p>借着 AI 的帮助，我终于把这件惦记了许久的事情做了。</p>
+<p class="accent">名字叫舒卷。</p>
+<p>取这个名字，是希望打开一卷书的时候，人也能舒舒服服的。</p>
+<p>最初的想法很简单，就是做一款啥都没有的阅读器。</p>
+<p>没有广告，没有商城，没有推荐，没有排行榜，没有读书打卡，没有好友动态，也没有那些动不动就要你分享一下的按钮。</p>
+<p>甚至连注册、登录这些事情，也一并省了。</p>
+<p>打开阅读器，选一本书，就可以读了。</p>
+<p>当然，所谓啥都没有，读书用得上的东西，还是得有。</p>
+<ul>
+<li>PDF 可以自动重排，文字随着屏幕大小重新换行。</li>
+<li>EPUB、MOBI、TXT 也可以直接打开。</li>
+<li>字号、字体、行距、页边距，都可以按照自己的习惯调整。</li>
+<li>可以搜索全文、选择页码、添加书签，记住上次读到的位置。</li>
+<li>长按选中文字，可以保存摘录，随手写下自己的想法。</li>
+<li>所有笔记都可以导出为 Markdown 或纯文本，放进自己的笔记库里。</li>
+</ul>
+<p>考虑到自己平时也用墨水屏阅读器，又专门做了一个墨水屏模式。白底黑字，去掉动画，轻点屏幕就能翻页，也可以用实体按键。</p>
+<p>现在，我的手机和墨案上都能用它读书了。</p>
+<p>在墨案上，我把字号调到了 27 号，行距调到 1.9 倍。</p>
+<p>看着满屏舒展的大字，心里颇为满意。</p>
+<figure><img src="reader.jpg" width="1536" height="1024" loading="lazy" alt="树荫下，他捧着墨水屏阅读器，舒展的行距让眼睛也轻松了。"></figure>
+<p class="accent">做给自己用的软件，有一个最大的好处，自己的眼睛说了算。</p>
+<h2>有些事情，我希望它永远学不会</h2>
+<p>现在的软件越来越聪明。</p>
+<p>它们知道你喜欢读什么，习惯几点睡觉，在哪一页停留了多久，甚至能根据你的阅读记录，推测你下一本书可能想读什么。</p>
+<p>这些技术当然很了不起。</p>
+<p>不过，我希望舒卷笨一点。</p>
+<p>它记得我上次读到哪一页，就很好了。</p>
+<p>至于我为什么读这本书，为什么在某句话前停留了很久，为什么读着读着忽然合上了书，它大可不必知道。</p>
+<p>安卓版的舒卷，甚至没有申请网络权限。</p>
+<p>书在自己的设备里，笔记也在自己的设备里。什么时候想整理了，自己导出来就是。</p>
+<p>一本书读了三年还没有读完，也不会有谁来提醒我。</p>
+<p>某一天兴致来了，连续读上几个钟头，也没有什么值得庆贺的勋章。</p>
+<p>读书这件事，我不想给自己再添一份考勤。</p>
+<h2>静静地看书，难道是奢望吗？</h2>
+<p>我知道，有许多人喜欢分享阅读的快乐，喜欢与朋友讨论一本书，也有人因为彼此的督促而养成了阅读的习惯。</p>
+<p>这些都很好。</p>
+<p>我自己也喜欢与朋友谈书。遇到一本好书，常常恨不得立刻找一个懂它的人聊聊。</p>
+<p>只是随着年纪渐长，我越来越珍惜一些不被打扰的时光。</p>
+<p>在一个寻常的午后，或者夜深人静的时候，找个舒服的地方坐下来，打开一本自己想读的书。</p>
+<p>想读就读，想停就停。</p>
+<p>读得快些、慢些，都随自己。读到喜欢的地方，反复读上几遍。遇到没兴趣的章节，随手翻过去。哪怕读了两页就睡着了，也无妨。</p>
+<p>没有人围观，没有人催促，也不必向任何人交代。</p>
+<p>这就是我做舒卷的初衷。</p>
+<p>我希望有一天，夜里读完一本书，关上阅读器，熄了灯。</p>
+<p>这个世界上，没有任何一个人因为我今晚读过这本书，而收到一条消息。</p>
+<p>当然，也可能有一个例外。</p>
+<figure><img src="night.jpg" width="1536" height="1024" loading="lazy" alt="夜深了，书已合上。他想起一位老朋友，笑着拿起了手机。"></figure>
+<p>那是我读到某句话的时候，实在忍不住，拿起手机，给一位老朋友发了条微信。</p>
+<p class="ending">“老兄，刚才读到一句话，忽然想起你了。”</p>
+</div>
+</article>
+<section id="download" aria-labelledby="download-title">
+<div class="wrap">
+<div class="name"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="52" height="52" viewBox="0 0 1024 1024"><circle cx="512" cy="329" r="112" fill="#f69461"/>
+<path fill="#1c5b53" d="M165 362q202-2 318 124v291Q380 655 165 660zm694 0Q657 360 541 486v291q103-122 318-117z"/>
+<path stroke="#f9f8f4" fill="none" stroke-width="32" d="M154 544q155-20 335 110M536 640q151-179 339-210"/></svg><h2 id="download-title">舒卷 · 安卓版</h2></div>
+<p>在安卓手机或墨水屏阅读器上，打开 PDF、EPUB、MOBI 或 TXT。书和笔记都保存在本机，无需登录，阅读时无需联网。</p>
+<a class="apk" href="舒卷-安卓版.apk?v=1.0.3" download="舒卷-安卓版.apk"><strong>下载安卓安装包</strong><small>1.0.3 版 · APK · 2.9 MB</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg></a>
+<div class="guide">
+<p><strong>安装</strong>　需要 Android 8.0 或更高版本、可用的系统 WebView 和 APK 安装权限。若在微信里无法下载，请点右上角菜单，选择在浏览器中打开。下载后，在文件管理器里点开 APK。已有旧版请直接覆盖安装。</p>
+<p><strong>阅读</strong>　打开书时，上下工具栏默认收起。轻点屏幕中间，调出书架、搜索、字号和选页等工具，再点一次即可收起。点上方或左侧往回翻，点下方或右侧往前翻。扫描版 PDF 可查看原页，图片里的字无法直接重排或摘录。</p>
+<p><strong>笔记</strong>　长按正文选字，点「保存笔记」。换设备或卸载前，请先把笔记导出为 Markdown 或纯文本，并保留原书文件。</p>
+</div>
+</div>
+</section>
+</main>
+<footer><a href="../../#exchange">← 返回交流</a><span>南海石门中学　伍岭</span></footer>
+</body>
+</html>
