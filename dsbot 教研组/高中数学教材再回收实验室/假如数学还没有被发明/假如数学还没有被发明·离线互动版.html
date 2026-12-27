@@ -405,8 +405,41 @@ a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #b0522e;o
  .sources .main>.srcintro{font-size:16px}
 }
 
+
+.lab-nav{position:sticky;top:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:#faf9f4;border-bottom:1px solid #d6dfd8;color:#195e4d;font:600 14px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.lab-nav-inner,.lab-trail,.lab-tools,.lab-nav a,.lab-nav button{display:flex;align-items:center}
+.lab-nav-inner{width:min(1100px,92%);min-height:64px;margin:auto;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lab-trail{gap:12px}
+.lab-trail span{color:#91a99e;font-weight:400}
+.lab-tools{gap:22px}
+.lab-nav a,.lab-nav button{min-height:44px;white-space:nowrap;text-decoration:none;color:inherit;font:inherit;padding:0}
+.lab-nav :is(a,button):is(:hover,:focus-visible){color:#0c5140;text-decoration:underline;text-underline-offset:4px}
+.lab-nav :focus-visible{outline:2px solid #195e4d;outline-offset:2px}
+.lab-nav .lab-pdf{width:120px;min-height:40px;justify-content:center;gap:6px;border-radius:9px;color:#254cbe;background:#eaf0ff;font-size:14px;font-weight:650}
+.lab-nav .lab-pdf:is(:hover,:focus-visible){background:#2e58e5;color:white;text-decoration:none}
+@media screen{html{scroll-padding-top:calc(66px + env(safe-area-inset-top,0px))}}
+@media(max-width:620px){
+ .lab-nav-inner{min-height:56px;font-size:13px}
+ .lab-trail{gap:7px}
+ .lab-tools{gap:12px}
+ .lab-nav .lab-pdf{min-height:44px;width:106px}
+}
+@media(max-width:374px){
+ .lab-nav-inner{width:94%;font-size:12px;gap:4px}
+ .lab-trail{gap:4px}
+ .lab-tools{gap:7px}
+ .lab-nav .lab-pdf{width:94px;font-size:13px;gap:4px}
+}
+@media print{.lab-nav{display:none!important}}
 </style></head><body>
-<div class="reader"><div class="topbar fullnav screen"><select class="mode" id="menu" aria-label="跳到章节"><option value="1">封面</option><option value="2">给读者</option><option value="3">目录</option><option value="4">写在故事前面</option><option value="5">一　一张奖状，两位师傅</option><option value="16">二　让操场上的两个人转过同一个角</option><option value="25">三　请把 3 插到空白处</option><option value="34">四　两个五牛，怎么只剩六牛？</option><option value="43">五　换了刻度，两条曲线还像吗？</option><option value="52">六　三张抓拍，能开罚单吗？</option><option value="61">七　准许一个新数入学</option><option value="70">读完以后</option><option value="71">书末索引</option><option value="72">史料出处</option></select><div class="navright"><button id="toc" type="button">目录</button><button id="notes" type="button">导出笔记</button><button id="print" type="button">打印</button></div></div>
+<nav class="lab-nav" aria-label="网站导航">
+ <div class="lab-nav-inner">
+  <div class="lab-trail"><a href="../../../" aria-label="数学实验室首页">数学实验室</a><span aria-hidden="true">/</span><a href="../../../#textbook-lab" aria-label="返回教材区，高中数学教材再回收实验室">返回教材区</a></div>
+  <div class="lab-tools"><button id="toc" type="button">目录</button><a class="lab-pdf" href="%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E5%85%A8%E4%B9%A6%E7%AC%AC%E4%BA%8C%E7%A8%BF.pdf" download aria-label="下载 PDF《假如数学还没有被发明》"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></svg>下载 PDF</a></div>
+ </div>
+</nav>
+
+<div class="reader"><div class="topbar fullnav screen"><select class="mode" id="menu" aria-label="跳到章节"><option value="1">封面</option><option value="2">给读者</option><option value="3">目录</option><option value="4">写在故事前面</option><option value="5">一　一张奖状，两位师傅</option><option value="16">二　让操场上的两个人转过同一个角</option><option value="25">三　请把 3 插到空白处</option><option value="34">四　两个五牛，怎么只剩六牛？</option><option value="43">五　换了刻度，两条曲线还像吗？</option><option value="52">六　三张抓拍，能开罚单吗？</option><option value="61">七　准许一个新数入学</option><option value="70">读完以后</option><option value="71">书末索引</option><option value="72">史料出处</option></select><div class="navright"><button id="notes" type="button">导出笔记</button><button id="print" type="button">打印</button></div></div>
 <noscript>请用浏览器打开并允许 JavaScript 运行，以便翻页、拖动图形和保存笔记。</noscript>
 <main><article data-root="1" class="paper  cover current" id="leaf1" data-section="0"><div class="jacket"><div class="eyebrow">七个故事　·　七次重新发明</div><h1 tabindex="-1">假如数学<br>还没有被发明</h1><div class="editor-credit">编者：南海区石门中学伍岭教练</div></div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="一支铅笔在纸上画出圆弧，弧线绕过落日、海湾和一艘纸船。">
  <defs><pattern id="cgr" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#548278" fill="none" opacity=".35" stroke-width="1"/></pattern></defs>
