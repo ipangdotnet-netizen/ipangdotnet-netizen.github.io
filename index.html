@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>互动玩具、课件、教研与交流 · 数学实验室</title>
-<meta name="description" content="15 个互动玩具、14 个主题的 16 份数学课件。另有 AI 教研组的《精选高考能力训练题》合订本、分册、圆锥曲线专题讲义及六版高中数学教材《课堂改编 51 题》《131 题教学研究》和两篇整理手记。《数学课本里的反例博物馆》和《假如数学还没有被发明》均提供 PDF 和离线互动版。交流栏目收录六篇制作手记，可直接打开《舒卷》阅读本机文件，也可下载安卓版，另有《石门四时》等作品的 Windows、Mac 版下载。">
+<meta name="description" content="15 个互动玩具、14 个主题的 16 份数学课件。另有 AI 教研组的《精选高考能力训练题》合订本、分册、圆锥曲线专题讲义及六版高中数学教材《课堂改编 51 题》《131 题教学研究》和两篇整理手记。《数学课本里的反例博物馆》和《假如数学还没有被发明》均提供 PDF 和互动版。交流栏目收录六篇制作手记，可直接打开《舒卷》阅读本机文件，也可下载安卓版，另有《石门四时》等作品的 Windows、Mac 版下载。">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="互动玩具、课件、教研与交流 · 数学实验室">
 <meta property="og:description" content="数学实验、课件与教研资料。读伍岭老师为《灯影寻踪》《古文小品咀华》《石门四时》《舒卷》写的六篇制作手记，看短片，打开《舒卷》阅读，下载安卓版和其他电脑作品。">
@@ -330,11 +330,38 @@ body:has(#exchangeDownload[open]){overflow:hidden}
 
 
 
-#museum .museum-links,#math-before .reader-links{display:flex;align-items:center;gap:0 22px;flex-wrap:wrap}
-#museum .museum-links .icon,#math-before .reader-links .icon{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
-#textbook-lab li.entry>strong{background:#ffedd8;color:#924210}
-#textbook-lab .note-link{display:inline-block;color:#1a6351;font-size:15px;font-weight:650;padding:8px 0;margin:3px 0 0}
-@media(max-width:700px){#textbook-lab .note-link{font-size:14px;margin:2px 0 0}}
+#textbook-lab li{display:grid;grid-template-columns:82px minmax(0,1fr) max-content auto 36px;gap:16px;padding-block:18px}
+#textbook-lab li>strong{text-align:center;background:#ffedd8;color:#924210}
+#textbook-lab li>div{margin:0}
+#textbook-lab h4{margin-bottom:4px;text-wrap:balance}
+#textbook-lab p{text-wrap:pretty}
+#textbook-lab small{min-width:7.5em;text-align:right;font-variant-numeric:tabular-nums}
+#textbook-lab .lab-actions{display:grid;grid-template-columns:repeat(2,120px);gap:10px}
+#textbook-lab .lab-actions a{grid-area:auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:9px;font-size:14px;font-weight:650;white-space:nowrap;text-decoration:none}
+#textbook-lab .lab-actions .icon{width:18px;height:18px}
+#textbook-lab .save{background:var(--light);color:#254cbe}
+#textbook-lab .note-link{background:#e6f6f0;color:#11674f}
+#textbook-lab .save:is(:hover,:focus-visible){background:var(--blue);color:white}
+#textbook-lab .note-link:is(:hover,:focus-visible){background:#11674f;color:white}
+@media(min-width:1081px){
+ #textbook-lab ul{display:grid;grid-auto-rows:1fr}
+ #textbook-lab li p{text-wrap:balance}
+}
+@media(min-width:751px) and (max-width:1080px){
+ #textbook-lab li{grid-template-columns:82px minmax(0,1fr) auto 36px;gap:6px 12px}
+ #textbook-lab li>strong{grid-row:1/3}
+ #textbook-lab small{grid-area:2/2;text-align:left}
+ #textbook-lab .lab-actions{grid-area:1/3/3/4;grid-template-columns:repeat(2,111px);gap:8px}
+ #textbook-lab .mark{grid-area:1/4/3/5}
+}
+@media(max-width:750px){
+ #textbook-lab li{grid-template-columns:82px 1fr 36px;gap:10px 12px;padding-block:16px}
+ #textbook-lab li>div{grid-area:2/1/3/-1}
+ #textbook-lab small{grid-area:1/2;justify-self:start}
+ #textbook-lab .mark{grid-area:1/3}
+ #textbook-lab .lab-actions{grid-area:3/1/4/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:4px}
+ #textbook-lab .lab-actions a{min-height:44px}
+}
 </style></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12a1 1 0 0 1 1 1V21l-7-4.4L5 21V4.5a1 1 0 0 1 1-1Z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.3 6 3.7-6 3.7z" fill="currentColor" stroke-width=".8"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4"/></symbol><symbol id="i-toys" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4 1.6 4.8 5.7l1.1 5.4c.7 3.6-2.6 4.4-4.5 2.1L15 15.5H9l-2.4 2.7c-1.9 2.3-5.2 1.5-4.5-2.1l1.1-5.4C4 6.6 5 5 8 5Z"/><path d="M6 10.6h4m-2-2v4m7-1h.1m2.3-2.2h.1" stroke-width="2.1"/></symbol><symbol id="i-decks" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13.5" rx="2"/><path d="m7 12 3.5-3.5 3 2 3.5-4M12 17v4m-4 0h8"/></symbol><symbol id="i-dsbot" viewBox="0 0 24 24"><path d="M3 5q4-2 9 1 5-3 9-1v14q-4-2-9 1-5-3-9-1ZM12 6v14"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m7 7-7-7 7-7"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="i-open" viewBox="0 0 24 24"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M13 3h8v8M10 14 21 3"/></symbol><symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.25c-1 .8-2 1-2 2.5m0 3h.05"/></symbol><symbol id="i-zip" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v5h4m-9-5v1m1 2v1m-1 2v1m1 2v1m-2 2h3v2H9z"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol><symbol id="i-exit" viewBox="0 0 24 24"><path d="M8 3v6H2m14-6v6h6M8 21v-6H2m14 6v-6h6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/></symbol></defs></svg>
@@ -529,32 +556,40 @@ body:has(#exchangeDownload[open]){overflow:hidden}
  <h3>高中数学教材再回收实验室</h3>
  <p>汇集六版高中数学教材的课堂改编题和专题研究，附选题经过、解法和教学建议。还可以动手找反例，试着自己发明课本里的公式。</p>
  <ul>
-  <li class="entry" data-id="pdf-textbook-51" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 六版高中数学教材 课堂改编51题 人教A版 人教B版 沪教版 湘教版 北师大版 苏教版 PDF 合订本 原题 思路 教师解答 读手记 整理手记 伍岭 烧水用电 作息调查 列联表">
-   <strong>51 题</strong><div><h4>六版高中数学教材 · 课堂改编 51 题</h4><p>含教材原题或原文、题目评价、改编题、定级、思路和教师解答。</p>
-    <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98/note.html">读手记《课堂改编 51 题》 →</a></div><small>63 页 · 5.2 MB</small>
-   <a class="save " href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98%EF%BC%88%E5%90%AB%E6%95%99%E5%B8%88%E8%A7%A3%E7%AD%94%EF%BC%89.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98%EF%BC%88%E5%90%AB%E6%95%99%E5%B8%88%E8%A7%A3%E7%AD%94%EF%BC%89.pdf" aria-label="下载六版高中数学教材 · 课堂改编 51 题 PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+  <li class="entry" data-id="pdf-textbook-51" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 六版高中数学教材 课堂改编51题 人教A版 人教B版 沪教版 湘教版 北师大版 苏教版 PDF 合订本 原题 思路 教师解答 打开手记 读手记 整理手记 伍岭 烧水用电 作息调查 列联表">
+   <strong>51 题</strong><div><h4>六版高中数学教材 · 课堂改编 51 题</h4><p>含教材原题或原文、题目评价、改编题、定级、思路和教师解答。</p></div>
+   <small>63 页 · 5.2 MB</small>
+   <span class="lab-actions">
+    <a class="save" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98%EF%BC%88%E5%90%AB%E6%95%99%E5%B8%88%E8%A7%A3%E7%AD%94%EF%BC%89.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98%EF%BC%88%E5%90%AB%E6%95%99%E5%B8%88%E8%A7%A3%E7%AD%94%EF%BC%89.pdf" aria-label="下载六版高中数学教材 · 课堂改编 51 题 PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+    <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E8%AF%BE%E5%A0%82%E6%94%B9%E7%BC%9651%E9%A2%98/note.html" aria-label="打开手记《六版高中数学教材 · 课堂改编 51 题》"><svg class="icon" aria-hidden="true"><use href="#i-dsbot"/></svg>打开手记</a>
+   </span>
    <button type="button" class="mark" aria-pressed="false" aria-label="收藏六版高中数学教材 · 课堂改编 51 题" title="收藏"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
   </li>
-  <li class="entry" data-id="pdf-textbook-131" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 六版高中数学教材 131题教学研究 人教A版 人教B版 沪教版 湘教版 北师大版 苏教版 PDF 教学研究 教材难题 高三备课 教材原题 难度定级 教学价值 研究解法 课堂变式 教师解答 读手记 整理手记 伍岭 导数与不等式 造价 水池 船速 回归分析 概率与统计 解析几何">
-   <strong>131 题</strong><div><h4>六版高中数学教材 · 131 题教学研究</h4><p>按 14 个专题编排，含教材原题、难度分项、教学价值、研究解法、课堂变式及解答。</p>
-    <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6/note.html">读手记《131 题教学研究》 →</a></div><small>159 页 · 7.0 MB</small>
-   <a class="save " href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6.pdf" aria-label="下载六版高中数学教材 · 131 题教学研究 PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+  <li class="entry" data-id="pdf-textbook-131" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 六版高中数学教材 131题教学研究 人教A版 人教B版 沪教版 湘教版 北师大版 苏教版 PDF 教学研究 教材难题 高三备课 教材原题 难度定级 教学价值 研究解法 课堂变式 教师解答 打开手记 读手记 整理手记 伍岭 导数与不等式 造价 水池 船速 回归分析 概率与统计 解析几何">
+   <strong>131 题</strong><div><h4>六版高中数学教材 · 131 题教学研究</h4><p>按 14 个专题编排，含教材原题、难度分项、教学价值、研究解法、课堂变式及解答。</p></div>
+   <small>159 页 · 7.0 MB</small>
+   <span class="lab-actions">
+    <a class="save" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6/%E5%85%AD%E7%89%88%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%C2%B7131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6.pdf" aria-label="下载六版高中数学教材 · 131 题教学研究 PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+    <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/131%E9%A2%98%E6%95%99%E5%AD%A6%E7%A0%94%E7%A9%B6/note.html" aria-label="打开手记《六版高中数学教材 · 131 题教学研究》"><svg class="icon" aria-hidden="true"><use href="#i-dsbot"/></svg>打开手记</a>
+   </span>
    <button type="button" class="mark" aria-pressed="false" aria-label="收藏六版高中数学教材 · 131 题教学研究" title="收藏"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
   </li>
-  <li class="entry" id="museum" data-id="pdf-textbook-museum" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 数学课本里的反例博物馆 编者 南海区石门中学伍岭教练 反例 条件 单调性 基本不等式 等比数列 周期函数 导数与极值 互斥与独立 狄利克雷函数 高木函数 科赫雪花 15 件展品 24 页 互动版 离线版 PDF HTML">
-   <strong>15 件展品</strong><div><h4>数学课本里的反例博物馆</h4><p>删掉课本里的一个条件，结论还成立吗？点图下的按钮，试着找个反例。</p>
-    <div class="museum-links"><a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86%C2%B7%E4%BA%92%E5%8A%A8%E7%89%88.html">打开互动版 →</a>
-     <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86%C2%B7%E4%BA%92%E5%8A%A8%E7%89%88.html" download="数学课本里的反例博物馆·互动版.html" aria-label="下载数学课本里的反例博物馆离线互动版"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载离线版</a></div>
-    <p>下载后用浏览器打开 HTML 文件，断网也能玩。</p></div><small>24 页 · 3.2 MB</small>
-   <a class="save" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86.pdf" aria-label="下载数学课本里的反例博物馆 PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+  <li class="entry" id="museum" data-id="pdf-textbook-museum" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 数学课本里的反例博物馆 编者 南海区石门中学伍岭教练 反例 条件 单调性 基本不等式 等比数列 周期函数 导数与极值 互斥与独立 狄利克雷函数 高木函数 科赫雪花 15 件展品 24 页 打开互动版 PDF HTML">
+   <strong>15 件展品</strong><div><h4>数学课本里的反例博物馆</h4><p>删掉课本里的一个条件，结论还成立吗？点图下的按钮，试着找个反例。</p></div>
+   <small>24 页 · 3.2 MB</small>
+   <span class="lab-actions">
+    <a class="save" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86.pdf" aria-label="下载数学课本里的反例博物馆 PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+    <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86/%E6%95%B0%E5%AD%A6%E8%AF%BE%E6%9C%AC%E9%87%8C%E7%9A%84%E5%8F%8D%E4%BE%8B%E5%8D%9A%E7%89%A9%E9%A6%86%C2%B7%E4%BA%92%E5%8A%A8%E7%89%88.html" aria-label="打开互动版《数学课本里的反例博物馆》"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>打开互动版</a>
+   </span>
    <button type="button" class="mark" aria-pressed="false" aria-label="收藏数学课本里的反例博物馆" title="收藏"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
   </li>
-  <li class="entry" id="math-before" data-id="pdf-textbook-math-before" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 数学思想读本 假如数学还没有被发明 第二稿 编者 南海区石门中学伍岭教练 PDF HTML 离线互动版 离线版 下载 数学史短跋 七个故事 方差 弧度制 对数 向量数量积 相关系数 导数 复数 72 页">
-   <strong>7 个故事</strong><div><h4>假如数学还没有被发明</h4><p>两队印的照片，平均边长都是 20 厘米。怎样用一个数说清哪队印得更稳？先试试你的办法，再翻开课本。每篇附数学史短跋。</p>
-    <div class="reader-links"><a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E7%A6%BB%E7%BA%BF%E4%BA%92%E5%8A%A8%E7%89%88.html" aria-describedby="math-before-tip">打开互动版 →</a>
-     <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E7%A6%BB%E7%BA%BF%E4%BA%92%E5%8A%A8%E7%89%88.html" download="假如数学还没有被发明·离线互动版.html" aria-label="下载《假如数学还没有被发明》离线互动版" aria-describedby="math-before-tip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>下载离线版</a></div>
-    <p id="math-before-tip">可以投票、拖动滑块、写笔记。下载后用浏览器打开 HTML 文件，断网也能玩。</p></div><small>72 页 · 3.8 MB</small>
-   <a class="save" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E5%85%A8%E4%B9%A6%E7%AC%AC%E4%BA%8C%E7%A8%BF.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E5%85%A8%E4%B9%A6%E7%AC%AC%E4%BA%8C%E7%A8%BF.pdf" aria-label="下载《假如数学还没有被发明》PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+  <li class="entry" id="math-before" data-id="pdf-textbook-math-before" data-key="AI 教研组 教研资料 高中数学教材再回收实验室 数学思想读本 假如数学还没有被发明 第二稿 编者 南海区石门中学伍岭教练 PDF HTML 打开互动版 数学史短跋 七个故事 方差 弧度制 对数 向量数量积 相关系数 导数 复数 72 页">
+   <strong>7 个故事</strong><div><h4>假如数学还没有被发明</h4><p>两队印的照片，平均边长都是 20 厘米。怎样用一个数说清哪队印得更稳？先试试你的办法，再翻开课本。可以投票、拖动滑块、写笔记。每篇附数学史短跋。</p></div>
+   <small>72 页 · 3.8 MB</small>
+   <span class="lab-actions">
+    <a class="save" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E5%85%A8%E4%B9%A6%E7%AC%AC%E4%BA%8C%E7%A8%BF.pdf" download data-save="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E5%85%A8%E4%B9%A6%E7%AC%AC%E4%BA%8C%E7%A8%BF.pdf" aria-label="下载《假如数学还没有被发明》PDF"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>下载 PDF</span></a>
+    <a class="note-link" href="dsbot%20%E6%95%99%E7%A0%94%E7%BB%84/%E9%AB%98%E4%B8%AD%E6%95%B0%E5%AD%A6%E6%95%99%E6%9D%90%E5%86%8D%E5%9B%9E%E6%94%B6%E5%AE%9E%E9%AA%8C%E5%AE%A4/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E/%E5%81%87%E5%A6%82%E6%95%B0%E5%AD%A6%E8%BF%98%E6%B2%A1%E6%9C%89%E8%A2%AB%E5%8F%91%E6%98%8E%C2%B7%E7%A6%BB%E7%BA%BF%E4%BA%92%E5%8A%A8%E7%89%88.html" aria-label="打开互动版《假如数学还没有被发明》"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>打开互动版</a>
+   </span>
    <button type="button" class="mark" aria-pressed="false" aria-label="收藏《假如数学还没有被发明》" title="收藏"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
   </li>
  </ul>
