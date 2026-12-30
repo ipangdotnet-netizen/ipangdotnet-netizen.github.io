@@ -665,7 +665,7 @@ function makeOutline(idx){
   const counts=catalog[tag].count;
   const html=[];
   for(let page=1;page<=counts;page++){
-    if(idx==='front'?page>5:!(pageIndex.get(tag+'-'+page)||[]).some(o=>o.c.k===Number(idx)))continue;
+    if(idx==='front'?pageIndex.has(tag+'-'+page):!(pageIndex.get(tag+'-'+page)||[]).some(o=>o.c.k===Number(idx)))continue;
     html.push('<a href="'+hashOf(tag,page)+'"'+(page===n?' aria-current="page"':'')+'><b>'+page+'</b><span>'+esc(leafLabel(tag,page))+'</span></a>');
   }
   $('#pageList').innerHTML=html.join('');
@@ -680,10 +680,11 @@ function sibling(key){
     if(r.label==='38.4'){
       const details=r.topics.find(x=>x[0]===n);
       if(details&&tag[1]==='s'&&key==='t')return details[1];
+      if(details&&tag[1]==='s'&&key==='a')return details[2];
       if(key==='s'&&tag[1]==='t')return ({72:125,73:128,74:130})[n]||125;
       if(key==='s'&&'ah'.includes(tag[1]))return 132;
       if(key==='t'&&'ah'.includes(tag[1]))return 74;
-      if(key==='a'&&n===127)return 58;
+      if(tag[1]==='t'&&key==='a')return pages[0];
     }
     if(c.k===38&&r.kind==='复习'&&tag[1]==='a'&&'sh'.includes(key))return pages[n===59?0:1];
     if(key==='s'&&r.kind==='课文'&&'ah'.includes(tag[1]))return pages.at(-1);
@@ -703,8 +704,8 @@ function updateTools(){
   }).join('');
   $('#browse').innerHTML='<option value="front">封面与目录</option>'+b.chapters.filter(k=>k.rows.some(x=>x.pages[tag[1]]?.length)).map(ch=>
     '<option value="'+ch.k+'">'+chapterName(ch)+'　'+esc(ch.title)+'</option>').join('');
-  makeOutline(n<=5?'front':String(c.k));
-  $('#pickChapter').href=path(b.picker)+(n>5&&c.k?'#c'+c.k:'');
+  makeOutline(r?String(c.k):'front');
+  $('#pickChapter').href=path(b.picker)+(r&&c.k?'#c'+c.k:'');
   $('#downloadBook').href=path(b.pdf[tag[1]]);
   $('#downloadBook').download='高中数学·第七版 '+vol(b.v)+' '+b.title+' '+roles[tag[1]]+'.pdf';
   $('#downloadBook').textContent='下载整册 PDF · '+book.mb+' MB';
